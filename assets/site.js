@@ -35,6 +35,8 @@
       root.classList.toggle('menu-lock', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       label.textContent = open ? 'Close' : 'Menu';
+      // Keep keyboard focus out of the page behind the open menu
+      Array.prototype.forEach.call(document.body.children, function (el) { if (el !== head) el.inert = open; });
     };
     toggle.addEventListener('click', function () { setMenu(panel.hidden); });
     panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
